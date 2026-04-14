@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user preferences and demographic info to customize the experience.",
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "description": "Chosen display name"
+        },
+        "age": {
+          "type": "number",
+          "description": "User's age"
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Selected avatar identifier"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["senior", "adult"],
+          "description": "Experience mode based on age"
+        },
+        "onboarded": {
+          "type": "boolean",
+          "description": "Whether the user has completed the initial setup"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation timestamp"
+        }
+      },
+      "required": ["username", "age", "avatar", "role", "onboarded", "uid"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Individual user profile document"
+    }
+  }
+}
